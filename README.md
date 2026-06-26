@@ -5,9 +5,8 @@ dataset [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)
 de UCI Machine Learning Repository (Cortez et al., 2009).
 
 ## Integrantes
-- [Nombre Apellido - Cédula]
-- [Nombre Apellido - Cédula]
-- [Nombre Apellido - Cédula]
+- Javier Acuña - 8-1032-2295
+- Rafael Rivera - 8-1037-533
 
 ## Contenido del dataset
 - 11 variables fisicoquímicas (acidez, azúcar residual, alcohol, pH, etc.)
