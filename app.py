@@ -65,7 +65,7 @@ def tratar_datos(df):
     # similar), este es el tratamiento sugerido en el laboratorio de
     # datos faltantes: forward-fill seguido de backward-fill.
     if df.isnull().sum().sum() > 0:
-        df = df.fillna(method="ffill").fillna(method="bfill")
+        df = df.ffill().bfill()  # fillna(method=...) está deprecado en pandas >= 2.2
 
     print(f"[Tratamiento de datos] Nulos detectados: {nulos_antes}")
     print(f"[Tratamiento de datos] Duplicados eliminados: {duplicados_antes}")
@@ -75,9 +75,12 @@ def tratar_datos(df):
 
 df = tratar_datos(cargar_dataset())
 
-# Variables numéricas disponibles para los controles del dashboard
+# Variables numéricas disponibles para los controles del dashboard.
+# Usamos select_dtypes(include="number") en lugar de comparar dtype != "object"
+# porque en pandas modernos (Python 3.13+) las columnas de texto pueden tener
+# StringDtype u otros tipos que no son "object", y se colarían en la lista.
 variables_numericas = [
-    c for c in df.columns if df[c].dtype != "object" and c != "quality"
+    c for c in df.select_dtypes(include="number").columns if c != "quality"
 ]
 
 # ---------------------------------------------------------------------------
@@ -200,7 +203,6 @@ def actualizar_scatter(variable, tipo):
         x=variable,
         y="quality",
         color="tipo" if tipo == "Ambos" else None,
-        trendline="ols",
         title=f"Relación entre '{variable}' y la calidad ({tipo})",
         opacity=0.6,
     )
